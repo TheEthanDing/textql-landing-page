@@ -1,26 +1,457 @@
 @import "tailwindcss";
 
+/*
+ * ═══════════════════════════════════════════════════════════════════════════
+ * DIETER RAMS DESIGN SYSTEM
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * "Good design is as little design as possible."
+ * — Dieter Rams
+ *
+ * This theme follows Rams' 10 Principles of Good Design:
+ * 1. Innovative - Fresh approach to data analytics
+ * 2. Useful - Every element serves a purpose
+ * 3. Aesthetic - Pure, honest beauty
+ * 4. Understandable - Self-explanatory interface
+ * 5. Unobtrusive - Design serves content, not ego
+ * 6. Honest - No deceptive patterns
+ * 7. Long-lasting - Timeless, not trendy
+ * 8. Thorough - Every detail considered
+ * 9. Environmentally friendly - Minimal visual pollution
+ * 10. As little design as possible - Less, but better
+ *
+ * Color palette:
+ * - Cream whites for warmth
+ * - Dark forest green as primary brand color
+ * - Emerald for accents and CTAs
+ * - Neutral grays for hierarchy
+ * ═══════════════════════════════════════════════════════════════════════════
+ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ===== PRIMARY PALETTE ===== */
+
+  /* Cream - warm whites */
+  --white: #FFFFFF;
+  --cream-50: #FDFCF9;
+  --cream-100: #FAF8F3;
+  --cream-200: #F5F2EB;
+  --off-white: var(--cream-100);
+
+  /* Forest Green - primary brand color */
+  --forest-50: #F0F4F1;
+  --forest-100: #DCE5DE;
+  --forest-200: #B8CCB9;
+  --forest-300: #8FAD91;
+  --forest-400: #5C8A5F;
+  --forest-500: #3D6B40;
+  --forest-600: #2D5230;
+  --forest-700: #1F3D22;
+  --forest-800: #162B18;
+  --forest-900: #0F1F11;
+  --forest-950: #0A1309;
+
+  /* Grays - neutral, functional hierarchy */
+  --gray-50: #F8F8F7;
+  --gray-100: #F0F0EE;
+  --gray-200: #E2E2DE;
+  --gray-300: #CCCCC6;
+  --gray-400: #A8A89F;
+  --gray-500: #787872;
+  --gray-600: #5C5C57;
+  --gray-700: #454542;
+  --gray-800: #2E2E2B;
+  --gray-900: #1A1A18;
+  --black: #0D0D0C;
+
+  /* ===== ACCENT COLORS ===== */
+
+  /* Emerald - CTAs and interactive elements */
+  --emerald: #10B981;
+  --emerald-hover: #059669;
+  --emerald-light: #D1FAE5;
+
+  /* Gold/Amber - secondary accent */
+  --gold: #D97706;
+  --gold-hover: #B45309;
+  --gold-light: #FEF3C7;
+
+  /* ===== FUNCTIONAL COLORS ===== */
+  /* Used sparingly, only when meaning is required */
+
+  /* Green - Success/positive only */
+  --green: #2E7D32;
+  --green-light: #E8F5E9;
+
+  /* Red - Error/destructive only */
+  --red: #C62828;
+  --red-light: #FFEBEE;
+
+  /* Blue - Links/information only */
+  --blue: #1565C0;
+  --blue-light: #E3F2FD;
+
+  /* Legacy orange mapping */
+  --orange: var(--gold);
+  --orange-hover: var(--gold-hover);
+  --orange-light: var(--gold-light);
+
+  /* ===== SEMANTIC TOKENS ===== */
+  --background: var(--cream-100);
+  --foreground: var(--forest-900);
+  --muted: var(--gray-500);
+  --border: var(--gray-200);
+  --border-strong: var(--gray-300);
+
+  /* Section backgrounds */
+  --section-light: var(--cream-100);
+  --section-dark: var(--forest-900);
+
+  /* Primary brand */
+  --primary: var(--forest-700);
+  --primary-hover: var(--forest-800);
+  --primary-light: var(--forest-100);
+
+  /* Brand colors for third-party logos */
+  --brand-slack: #4A154B;
+  --brand-slack-link: #1264A3;
 }
 
 @theme inline {
+  /* ===== TYPOGRAPHY SCALE ===== */
+  /* Dieter Rams: clarity through restraint. Consistent sizing. */
+
+  /* Display - Hero headlines only */
+  --font-size-display: clamp(2rem, 4vw, 3rem);
+  --line-height-display: 1.1;
+  --letter-spacing-display: -0.03em;
+
+  /* H2 - Section headers */
+  --font-size-h2: clamp(1.75rem, 3.5vw, 2.5rem);
+  --line-height-h2: 1.15;
+  --letter-spacing-h2: -0.02em;
+
+  /* H3 - Subsection headers */
+  --font-size-h3: clamp(1.5rem, 2.5vw, 2rem);
+  --line-height-h3: 1.2;
+  --letter-spacing-h3: -0.02em;
+
+  /* Stat - Large data values */
+  --font-size-stat: clamp(2.5rem, 5vw, 3.5rem);
+  --line-height-stat: 1;
+  --letter-spacing-stat: -0.04em;
+
+  /* Core colors */
+  --color-white: var(--white);
+  --color-off-white: var(--off-white);
+  --color-black: var(--black);
+
+  /* Cream scale */
+  --color-cream-50: var(--cream-50);
+  --color-cream-100: var(--cream-100);
+  --color-cream-200: var(--cream-200);
+
+  /* Forest Green scale - primary brand */
+  --color-forest-50: var(--forest-50);
+  --color-forest-100: var(--forest-100);
+  --color-forest-200: var(--forest-200);
+  --color-forest-300: var(--forest-300);
+  --color-forest-400: var(--forest-400);
+  --color-forest-500: var(--forest-500);
+  --color-forest-600: var(--forest-600);
+  --color-forest-700: var(--forest-700);
+  --color-forest-800: var(--forest-800);
+  --color-forest-900: var(--forest-900);
+  --color-forest-950: var(--forest-950);
+
+  /* Gray scale */
+  --color-gray-50: var(--gray-50);
+  --color-gray-100: var(--gray-100);
+  --color-gray-200: var(--gray-200);
+  --color-gray-300: var(--gray-300);
+  --color-gray-400: var(--gray-400);
+  --color-gray-500: var(--gray-500);
+  --color-gray-600: var(--gray-600);
+  --color-gray-700: var(--gray-700);
+  --color-gray-800: var(--gray-800);
+  --color-gray-900: var(--gray-900);
+
+  /* Accent colors */
+  --color-emerald: var(--emerald);
+  --color-emerald-hover: var(--emerald-hover);
+  --color-emerald-light: var(--emerald-light);
+  --color-gold: var(--gold);
+  --color-gold-hover: var(--gold-hover);
+  --color-gold-light: var(--gold-light);
+
+  /* Functional colors */
+  --color-orange: var(--orange);
+  --color-orange-hover: var(--orange-hover);
+  --color-orange-light: var(--orange-light);
+  --color-green: var(--green);
+  --color-green-light: var(--green-light);
+  --color-red: var(--red);
+  --color-red-light: var(--red-light);
+  --color-blue: var(--blue);
+  --color-blue-light: var(--blue-light);
+
+  /* Primary brand */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+
+  /* Semantic */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  /* Sections */
+  --color-section-light: var(--section-light);
+  --color-section-dark: var(--section-dark);
+
+  /* Brands */
+  --color-brand-slack: var(--brand-slack);
+  --color-brand-slack-link: var(--brand-slack-link);
+
+  /* Typography */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ═══════════════════════════════════════════════════════════════════════════
+ * TYPOGRAPHY - Thinner headings
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+h1, h2, h3, h4, h5, h6,
+.heading {
+  font-weight: 400;
 }
+
+h1, .heading-1 {
+  font-weight: 300;
+}
+
+h2, .heading-2 {
+  font-weight: 350;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * TYPOGRAPHY UTILITIES - Theme-based sizing
+ * Use these instead of hardcoded clamp/rem values
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+.text-display {
+  font-size: var(--font-size-display);
+  line-height: var(--line-height-display);
+  letter-spacing: var(--letter-spacing-display);
+}
+
+.text-heading-2 {
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-h2);
+  letter-spacing: var(--letter-spacing-h2);
+}
+
+.text-heading-3 {
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h3);
+  letter-spacing: var(--letter-spacing-h3);
+}
+
+.text-stat {
+  font-size: var(--font-size-stat);
+  line-height: var(--line-height-stat);
+  letter-spacing: var(--letter-spacing-stat);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * BASE STYLES
+ * ═══════════════════════════════════════════════════════════════════════════ */
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  font-feature-settings: 'ss01' on, 'ss02' on; /* Stylistic sets for cleaner numerals */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global page max-width constraint */
+.page-container {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+@media (min-width: 768px) {
+  .page-container {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-container {
+    padding-left: 6rem;
+    padding-right: 6rem;
+  }
+}
+
+/* Clean selection */
+::selection {
+  background-color: var(--orange);
+  color: var(--white);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * SHADOWS - Minimal, functional depth
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Subtle elevation - use sparingly */
+.shadow-sm {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.shadow-md {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.shadow-lg {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * FOCUS STATES - Clear, accessible
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * GRID PATTERN - Subtle, functional
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Dot grid - minimal */
+.bg-dots {
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * ANIMATION - Minimal, purposeful motion
+ * Only animate when it aids understanding
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out forwards;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-slide-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * TYPOGRAPHY UTILITIES
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Mono numerals for data */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * LEGACY COMPATIBILITY
+ * Maps old color tokens to new system for gradual migration
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+@theme inline {
+  /* Old cream palette → new grays */
+  --color-cream-50: var(--gray-50);
+  --color-cream-100: var(--off-white);
+  --color-cream-200: var(--gray-100);
+  --color-cream-300: var(--gray-200);
+  --color-cream-400: var(--gray-300);
+
+  /* Old forest palette → new grays */
+  --color-forest-50: var(--gray-50);
+  --color-forest-100: var(--gray-100);
+  --color-forest-200: var(--gray-200);
+  --color-forest-300: var(--gray-300);
+  --color-forest-400: var(--gray-400);
+  --color-forest-500: var(--gray-500);
+  --color-forest-600: var(--gray-600);
+  --color-forest-700: var(--gray-700);
+  --color-forest-800: var(--gray-800);
+  --color-forest-900: var(--gray-900);
+  --color-forest-950: var(--black);
+
+  /* Old accents → functional colors */
+  --color-accent-emerald: var(--green);
+  --color-accent-gold: var(--orange);
+  --color-accent-rust: var(--orange);
+  --color-accent-cyan: var(--blue);
+
+  /* Extended palette compatibility */
+  --color-amber-400: var(--orange);
+  --color-amber-500: var(--orange);
+  --color-emerald-400: var(--green);
+  --color-emerald-500: var(--green);
+  --color-blue-400: var(--blue);
+  --color-blue-500: var(--blue);
+  --color-blue-600: var(--blue);
+  --color-red-400: var(--red);
+  --color-red-500: var(--red);
+  --color-green-500: var(--green);
+  --color-green-600: var(--green);
+
+  /* Dark mode compatibility */
+  --color-dark-bg: var(--gray-900);
+  --color-dark-card: var(--gray-800);
+  --color-dark-border: rgba(255, 255, 255, 0.08);
+
+  /* Section compatibility */
+  --color-section-lighter: var(--white);
+  --color-section-white: var(--white);
+  --color-section-darker: var(--black);
 }
